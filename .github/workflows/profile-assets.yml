@@ -1,4 +1,4 @@
-name: Generate contribution snake
+name: Build profile assets
 
 on:
   schedule:
@@ -10,12 +10,25 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: profile-assets
+  cancel-in-progress: true
+
 jobs:
-  generate:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Generate the snake images
+      - name: Check out the profile repo
+        uses: actions/checkout@v4
+
+      - name: Build the terminal, stats and language cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+        run: python3 scripts/profile_assets.py dist
+
+      - name: Build the contribution snake
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
@@ -23,7 +36,7 @@ jobs:
             dist/github-snake.svg?color_snake=8A2BE2
             dist/github-snake-dark.svg?palette=github-dark&color_snake=8A2BE2
 
-      - name: Publish the images to the output branch
+      - name: Publish everything to the output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
