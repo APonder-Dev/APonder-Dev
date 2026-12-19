@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="170" viewBox="0 0 400 170" role="img" aria-label="GitHub stats for APonder-Dev">
+
+<style>
+  .bg { fill: #ffffff; stroke: #d0d7de; }
+  .ink { fill: #1f2328; } .mut { fill: #59636e; } .acc { fill: #8A2BE2; }
+  .track { fill: #eaeef2; }
+  text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+  .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; stroke: #30363d; }
+    .ink { fill: #e6edf3; } .mut { fill: #9198a1; } .track { fill: #21262d; }
+  }
+</style>
+<rect class="bg" x="0.5" y="0.5" width="399" height="169" rx="10"/>
+<text class="ink" x="24" y="38" font-size="18" font-weight="600">Public work</text>
+<text class="acc" x="24" y="88" font-size="30" font-weight="700">17</text>
+<text class="mut" x="24" y="110" font-size="13">Public projects</text>
+<text class="acc" x="149" y="88" font-size="30" font-weight="700">11</text>
+<text class="mut" x="149" y="110" font-size="13">Stars</text>
+<text class="acc" x="274" y="88" font-size="30" font-weight="700">1</text>
+<text class="mut" x="274" y="110" font-size="13">Forks</text>
+<text class="mut" x="24" y="146" font-size="13">Newest release: <tspan class="ink">CrateReloaded v2.4.3</tspan></text>
+</svg>
